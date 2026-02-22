@@ -1,5 +1,10 @@
 package defaultpackage;
 
+import finalsreq.LoadingBar2;
+import finalsreq.LoadingBar3;
+import finalsreq.LoadingBar4;
+import finalsreq.LoadingBar5;
+import finalsreq.LoginFormCabii;
 public class MainFormCabii extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFormCabii.class.getName());
@@ -270,3 +275,6 @@ public class MainFormCabii extends javax.swing.JFrame {
     private javax.swing.JLabel jf2;
     // End of variables declaration//GEN-END:variables
 }
+
+
+

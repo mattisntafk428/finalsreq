@@ -9,11 +9,11 @@ import java.sql.SQLException;
 import java.sql.ResultSet;
 import javax.swing.table.DefaultTableModel;
 
-public class Database extends javax.swing.JFrame {
+public class Databasecab extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Database.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Databasecab.class.getName());
     
-    public Database() {
+    public Databasecab() {
         initComponents();
     }
 
@@ -192,89 +192,82 @@ public class Database extends javax.swing.JFrame {
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
         try {
-        
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        
-        
-        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/account details", "root", "");
-        Statement st = con.createStatement();
-        
-        
-        String sql = "select * from accdeets";
-        ResultSet rs = st.executeQuery(sql);
-        
-        
-        DefaultTableModel tblModel = (DefaultTableModel) tbl1.getModel();
-        tblModel.setRowCount(0);
-        
-        
-        while(rs.next()) {
-            String username = rs.getString("Username");
-            String password = rs.getString("Password");
-            
-            String tbData[] = {username, password};
-            tblModel.addRow(tbData);
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/account_details?useSSL=false&serverTimezone=UTC", "root", "");
+            Statement st = con.createStatement();
+
+            String sql = "SELECT * FROM accdeets";
+            ResultSet rs = st.executeQuery(sql);
+
+            DefaultTableModel tblModel = (DefaultTableModel) tbl1.getModel();
+            tblModel.setRowCount(0);
+
+            while (rs.next()) {
+                String username = rs.getString("Username");
+                String password = rs.getString("Password");
+                String[] tbData = {username, password};
+                tblModel.addRow(tbData);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
         }
-        
-    } catch (Exception e) {
-        
-        JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-    }
-    }                                        
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-    String user = txtf.getText();
-    String pass = pwf.getText();
- 
-    Class.forName("com.mysql.cj.jdbc.Driver");
-    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/account details", "root", "");
-    
-    String checkSql = "SELECT Password FROM accdeets WHERE Username = '"+user+"'";
-    Statement st = con.createStatement();
-    ResultSet rs = st.executeQuery(checkSql);
- 
-    if (rs.next()) {
-        String oldPass = rs.getString("Password");
-        
-        if (oldPass.equals(pass)) {
-            JOptionPane.showMessageDialog(this, "The password is the same as before");
-        } else {
-            String updateSql = "UPDATE accdeets SET Password = '"+pass+"' WHERE Username = '"+user+"'";
-            st.executeUpdate(updateSql);
-            JOptionPane.showMessageDialog(this, "Account updated successfully!");
+        try {
+            String user = txtf.getText();
+            String pass = new String(pwf.getPassword());
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/account_details?useSSL=false&serverTimezone=UTC", "root", "");
+
+            String checkSql = "SELECT Password FROM accdeets WHERE Username = '" + user + "'";
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(checkSql);
+
+            if (rs.next()) {
+                String oldPass = rs.getString("Password");
+                if (oldPass.equals(pass)) {
+                    JOptionPane.showMessageDialog(this, "The password is the same as before");
+                } else {
+                    String updateSql = "UPDATE accdeets SET Password = '" + pass + "' WHERE Username = '" + user + "'";
+                    st.executeUpdate(updateSql);
+                    JOptionPane.showMessageDialog(this, "Account updated successfully!");
+                }
+            } else {
+                String insertSql = "INSERT INTO accdeets (Username, Password) VALUES ('" + user + "', '" + pass + "')";
+                st.executeUpdate(insertSql);
+                JOptionPane.showMessageDialog(this, "New account added successfully!");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
         }
-    } else {
-        String insertSql = "INSERT INTO accdeets (Username, Password) VALUES ('"+user+"', '"+pass+"')";
-        st.executeUpdate(insertSql);
-        JOptionPane.showMessageDialog(this, "New account added successfully!");
-    }
-    
-    
- 
-} catch (Exception e) {
-    JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-}
- 
-    }                                        
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
-    DefaultTableModel tblModel = (DefaultTableModel) tb1.getModel();
-    int selectedRow = tbl1.getSelectedRow();
-    String userToDelete = tblModel.getValueAt(selectedRow, 0).toString();
- 
-    Class.forName("com.mysql.cj.jdbc.Driver");
-    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/account details", "root", "");
-    
-    String sql = "DELETE FROM accdeets WHERE Username = '"+userToDelete+"'";
-    Statement st = con.createStatement();
-    st.executeUpdate(sql);
- 
-    JOptionPane.showMessageDialog(this, "Account Deleted!");
-    
+        try {
+            DefaultTableModel tblModel = (DefaultTableModel) tbl1.getModel();
+            int selectedRow = tbl1.getSelectedRow();
+            if (selectedRow < 0) {
+                JOptionPane.showMessageDialog(this, "Please select a row first.");
+                return;
+            }
+
+            String userToDelete = tblModel.getValueAt(selectedRow, 0).toString();
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/account_details?useSSL=false&serverTimezone=UTC", "root", "");
+
+            String sql = "DELETE FROM accdeets WHERE Username = '" + userToDelete + "'";
+            Statement st = con.createStatement();
+            st.executeUpdate(sql);
+
+            JOptionPane.showMessageDialog(this, "Account deleted!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -307,20 +300,20 @@ public class Database extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Database.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(Databasecab.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Database.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(Databasecab.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Database.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(Databasecab.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Database.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(Databasecab.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new Database().setVisible(true);
+                new Databasecab().setVisible(true);
             }
         });
     }
@@ -339,4 +332,6 @@ public class Database extends javax.swing.JFrame {
     private javax.swing.JTable tbl1;
     private javax.swing.JTextField txtf;
     // End of variables declaration//GEN-END:variables
+
+}
 

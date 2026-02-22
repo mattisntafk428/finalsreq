@@ -152,30 +152,30 @@ public class RegisterFormCabii extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-    String newUser = txtf.getText();
-    String newPass = pwf.getText();
- 
-    Class.forName("com.mysql.cj.jdbc.Driver");
-    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/account details", "root", "");
-    
-    String query = "INSERT INTO accdeets (Username, Password) VALUES ('"+newUser+"', '"+newPass+"')";
-    Statement st = con.createStatement();
-    st.executeUpdate(query);
- 
-    JOptionPane.showMessageDialog(this, "Register has been successfully!");
- 
-    new LoginFormCabii().setVisible(true);
-    this.dispose();
- 
-} catch (Exception e) {
-    JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-}
-    }                                        
+        try {
+            String newUser = textfl.getText();
+            String newPass = new String(passwrd.getPassword());
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/account_details?useSSL=false&serverTimezone=UTC", "root", "");
+
+            String query = "INSERT INTO accdeets (Username, Password) VALUES ('" + newUser + "', '" + newPass + "')";
+            Statement st = con.createStatement();
+            st.executeUpdate(query);
+
+            JOptionPane.showMessageDialog(this, "Registration successful!");
+
+            new LoginFormCabii().setVisible(true);
+            this.dispose();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
-       
+        textfl.setText("");
+        passwrd.setText("");
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
@@ -225,4 +225,6 @@ public class RegisterFormCabii extends javax.swing.JFrame {
     private javax.swing.JPasswordField passwrd;
     private javax.swing.JTextField textfl;
     // End of variables declaration//GEN-END:variables
+
+}
 

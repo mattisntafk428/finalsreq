@@ -48,7 +48,7 @@ public class LoginFormCabii extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("LOG-IN");
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().setLayout(new java.awt.BorderLayout());
 
         jPanel1.setBackground(new java.awt.Color(0, 51, 102));
 
@@ -199,7 +199,7 @@ public class LoginFormCabii extends javax.swing.JFrame {
                 .addComponent(jbtnexit, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 540, 540));
+        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -217,7 +217,7 @@ public class LoginFormCabii extends javax.swing.JFrame {
         String pass = new String(pwf1.getPassword());
  
         Class.forName("com.mysql.cj.jdbc.Driver");
-        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/account details", "root", "");
+        Connection con = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/account_details?useSSL=false&serverTimezone=UTC", "root", "");
         Statement st = con.createStatement();
  
         String query = "SELECT * FROM accdeets WHERE Username='"+user+"' AND Password='"+pass+"'";
@@ -318,3 +318,6 @@ public class LoginFormCabii extends javax.swing.JFrame {
     private javax.swing.JTextField untf1;
     // End of variables declaration//GEN-END:variables
 }
+
+
+

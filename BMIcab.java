@@ -260,3 +260,5 @@ public class BMIcab extends javax.swing.JFrame {
     private javax.swing.JTextField wait;
     // End of variables declaration//GEN-END:variables
 }
+
+

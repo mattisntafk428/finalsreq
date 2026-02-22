@@ -1,5 +1,6 @@
 package finalsreq;
 
+import defaultpackage.Calculatorcab;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -37,7 +38,7 @@ public class LoadingBar3 extends javax.swing.JFrame {
         timer.start();
     }
     private void openSecondFrame() {
-        new Calcualatorcab().setVisible(true);
+        new Calculatorcab().setVisible(true);
         this.setVisible(false);
     }
     /**
@@ -136,3 +137,5 @@ public class LoadingBar3 extends javax.swing.JFrame {
     private javax.swing.JProgressBar prbar;
     // End of variables declaration//GEN-END:variables
 }
+
+
